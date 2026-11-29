@@ -1,0 +1,25 @@
+[project]
+name = "aragog"
+version = "1.0.0"
+description = "Aragog: largest table overlap under order constraints via maximum edge-weighted cliques"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas==3.0.1",
+    "numpy==2.4.3",
+    "matplotlib==3.10.8",
+    "mewcat",
+    "sloth",
+    "lto-davide",
+]
+
+[project.scripts]
+aragog-benchmark = "aragog.benchmark:main"
+
+[tool.uv.sources]
+mewcat = { git = "https://github.com/cass1opia/MEWCat", rev = "073eaf1712cdcd52b60c23ecd063798a99a847e5" }
+sloth = { git = "https://github.com/cass1opia/sloth", rev = "7112c1e8d88f916166e6176600e8a51993077c63" }
+lto-davide = { git = "https://github.com/cass1opia/sloth_constrained", rev = "41e64c62c6e79b7afb5ededaafb7dc19a0267690" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
